@@ -1,0 +1,34 @@
+{
+  "suid": [
+    "/bin/mount",
+    "/bin/su",
+    "/usr/bin/awk",
+    "/usr/bin/passwd",
+    "/usr/bin/python3",
+    "/usr/bin/sudo"
+  ],
+  "sudo": [
+    "dev : (ALL) NOPASSWD: /usr/bin/python3",
+    "dev : (ALL) /usr/bin/systemctl"
+  ],
+  "cron": [
+    "*/10 *\t* * *\troot\t/opt/scripts/collect.sh",
+    "0 3\t* * *\tdev\t/home/dev/nightly.sh"
+  ],
+  "risc_suid": [
+    "/usr/bin/awk",
+    "/usr/bin/python3"
+  ],
+  "risc_sudo": [
+    "dev : (ALL) NOPASSWD: /usr/bin/python3"
+  ],
+  "risc_cron": [],
+  "utilizatori": [
+    "dev",
+    "root"
+  ],
+  "suid_noi": [
+    "/usr/bin/awk",
+    "/usr/bin/python3"
+  ]
+}

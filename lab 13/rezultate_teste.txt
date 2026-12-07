@@ -1,0 +1,211 @@
+A4: probe originale
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+_____________________________ test_scaneaza_toate ______________________________
+
+    def test_scaneaza_toate():
+>       assert len(scaneaza(PROBE)) == 4
+E       AssertionError: assert 3 == 4
+E        +  where 3 = len([{'nume': 'arhiva.zip', 'sha256': 'e026715077436f53', 'tip': 'ZIP'}, {'nume': 'imagine.png', 'sha256': 'ea3a9848da7e6c1d', 'tip': 'PNG'}, {'nume': 'note.txt', 'sha256': '27f8884260c60ec9', 'tip': 'necunoscut'}])
+E        +    where [{'nume': 'arhiva.zip', 'sha256': 'e026715077436f53', 'tip': 'ZIP'}, {'nume': 'imagine.png', 'sha256': 'ea3a9848da7e6c1d', 'tip': 'PNG'}, {'nume': 'note.txt', 'sha256': '27f8884260c60ec9', 'tip': 'necunoscut'}] = scaneaza('/mnt/data/lab13/arsenal/forensics/probe')
+
+arsenal/forensics/test_amprente.py:18: AssertionError
+=========================== short test summary info ============================
+FAILED arsenal/forensics/test_amprente.py::test_scaneaza_toate - AssertionError: assert 3 == 4
+ +  where 3 = len([{'nume': 'arhiva.zip', 'sha256': 'e026715077436f53', 'tip': 'ZIP'}, {'nume': 'imagine.png', 'sha256': 'ea3a9848da7e6c1d', 'tip': 'PNG'}, {'nume': 'note.txt', 'sha256': '27f8884260c60ec9', 'tip': 'necunoscut'}])
+ +    where [{'nume': 'arhiva.zip', 'sha256': 'e026715077436f53', 'tip': 'ZIP'}, {'nume': 'imagine.png', 'sha256': 'ea3a9848da7e6c1d', 'tip': 'PNG'}, {'nume': 'note.txt', 'sha256': '27f8884260c60ec9', 'tip': 'necunoscut'}] = scaneaza('/mnt/data/lab13/arsenal/forensics/probe')
+1 failed, 2 passed in 0.06s
+
+
+B1: original
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+______________________________ test_tip_din_magic ______________________________
+
+    def test_tip_din_magic():
+        assert tip(b"\x89PNG\r\n") == "PNG"
+>       assert tip(b"%PDF-1.4") == "PDF"
+E       AssertionError: assert 'necunoscut' == 'PDF'
+E         
+E         - PDF
+E         + necunoscut
+
+test_amprente.py:11: AssertionError
+______________________________ test_amprenta_png _______________________________
+
+    def test_amprenta_png():
+>       r = amprenta_fisier(os.path.join(PROBE, "imagine.png"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_amprente.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+amprente.py:18: in amprenta_fisier
+    date = f.read()
+           ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <encodings.utf_8.IncrementalDecoder object at 0x7f2387f202f0>
+input = b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDRdate-fictive-de-imagine-aici'
+final = True
+
+>   ???
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte
+
+<frozen codecs>:325: UnicodeDecodeError
+_____________________________ test_scaneaza_toate ______________________________
+
+    def test_scaneaza_toate():
+>       rez = scaneaza(PROBE)
+              ^^^^^^^^^^^^^^^
+
+test_amprente.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+amprente.py:29: in scaneaza
+    rez.append(amprenta_fisier(cale))
+               ^^^^^^^^^^^^^^^^^^^^^
+amprente.py:20: in amprenta_fisier
+    "tip": tip(date[:8]),
+           ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+head = 'PK\x03\x04cont'
+
+    def tip(head):
+        for semnatura, nume in MAGIC.items():
+>           if head.startswith(semnatura):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: startswith first arg must be str or a tuple of str, not bytes
+
+amprente.py:11: TypeError
+=========================== short test summary info ============================
+FAILED test_amprente.py::test_tip_din_magic - AssertionError: assert 'necunoscut' == 'PDF'
+  
+  - PDF
+  + necunoscut
+FAILED test_amprente.py::test_amprenta_png - UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte
+FAILED test_amprente.py::test_scaneaza_toate - TypeError: startswith first arg must be str or a tuple of str, not bytes
+3 failed in 0.07s
+
+
+B2: corectare 1
+.FF                                                                      [100%]
+=================================== FAILURES ===================================
+______________________________ test_amprenta_png _______________________________
+
+    def test_amprenta_png():
+>       r = amprenta_fisier(os.path.join(PROBE, "imagine.png"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_amprente.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+amprente.py:18: in amprenta_fisier
+    date = f.read()
+           ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <encodings.utf_8.IncrementalDecoder object at 0x7fb4ca59d2b0>
+input = b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDRdate-fictive-de-imagine-aici'
+final = True
+
+>   ???
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte
+
+<frozen codecs>:325: UnicodeDecodeError
+_____________________________ test_scaneaza_toate ______________________________
+
+    def test_scaneaza_toate():
+>       rez = scaneaza(PROBE)
+              ^^^^^^^^^^^^^^^
+
+test_amprente.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+amprente.py:29: in scaneaza
+    rez.append(amprenta_fisier(cale))
+               ^^^^^^^^^^^^^^^^^^^^^
+amprente.py:20: in amprenta_fisier
+    "tip": tip(date[:8]),
+           ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+head = 'PK\x03\x04cont'
+
+    def tip(head):
+        for semnatura, nume in MAGIC.items():
+>           if head.startswith(semnatura):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: startswith first arg must be str or a tuple of str, not bytes
+
+amprente.py:11: TypeError
+=========================== short test summary info ============================
+FAILED test_amprente.py::test_amprenta_png - UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte
+FAILED test_amprente.py::test_scaneaza_toate - TypeError: startswith first arg must be str or a tuple of str, not bytes
+2 failed, 1 passed in 0.06s
+
+
+B2: corectare 2
+.FF                                                                      [100%]
+=================================== FAILURES ===================================
+______________________________ test_amprenta_png _______________________________
+
+    def test_amprenta_png():
+        r = amprenta_fisier(os.path.join(PROBE, "imagine.png"))
+        assert r["tip"] == "PNG"
+>       assert r["sha256"] == "ea3a9848da7e6c1d"
+E       AssertionError: assert 'ea3a9848' == 'ea3a9848da7e6c1d'
+E         
+E         - ea3a9848da7e6c1d
+E         + ea3a9848
+
+test_amprente.py:18: AssertionError
+_____________________________ test_scaneaza_toate ______________________________
+
+    def test_scaneaza_toate():
+        rez = scaneaza(PROBE)
+>       assert len(rez) == 4
+E       AssertionError: assert 3 == 4
+E        +  where 3 = len([{'nume': 'arhiva.zip', 'sha256': 'e0267150', 'tip': 'ZIP'}, {'nume': 'imagine.png', 'sha256': 'ea3a9848', 'tip': 'PNG'}, {'nume': 'note.txt', 'sha256': '27f88842', 'tip': 'necunoscut'}])
+
+test_amprente.py:23: AssertionError
+=========================== short test summary info ============================
+FAILED test_amprente.py::test_amprenta_png - AssertionError: assert 'ea3a9848' == 'ea3a9848da7e6c1d'
+  
+  - ea3a9848da7e6c1d
+  + ea3a9848
+FAILED test_amprente.py::test_scaneaza_toate - AssertionError: assert 3 == 4
+ +  where 3 = len([{'nume': 'arhiva.zip', 'sha256': 'e0267150', 'tip': 'ZIP'}, {'nume': 'imagine.png', 'sha256': 'ea3a9848', 'tip': 'PNG'}, {'nume': 'note.txt', 'sha256': '27f88842', 'tip': 'necunoscut'}])
+2 failed, 1 passed in 0.05s
+
+
+B2: corectare 3, probe originale
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+_____________________________ test_scaneaza_toate ______________________________
+
+    def test_scaneaza_toate():
+        rez = scaneaza(PROBE)
+>       assert len(rez) == 4
+E       AssertionError: assert 3 == 4
+E        +  where 3 = len([{'nume': 'arhiva.zip', 'sha256': 'e026715077436f53', 'tip': 'ZIP'}, {'nume': 'imagine.png', 'sha256': 'ea3a9848da7e6c1d', 'tip': 'PNG'}, {'nume': 'note.txt', 'sha256': '27f8884260c60ec9', 'tip': 'necunoscut'}])
+
+test_amprente.py:23: AssertionError
+=========================== short test summary info ============================
+FAILED test_amprente.py::test_scaneaza_toate - AssertionError: assert 3 == 4
+ +  where 3 = len([{'nume': 'arhiva.zip', 'sha256': 'e026715077436f53', 'tip': 'ZIP'}, {'nume': 'imagine.png', 'sha256': 'ea3a9848da7e6c1d', 'tip': 'PNG'}, {'nume': 'note.txt', 'sha256': '27f8884260c60ec9', 'tip': 'necunoscut'}])
+1 failed, 2 passed in 0.05s
+
+
+A3: scanare cu PDF demonstrativ
+arhiva.zip     ZIP         e026715077436f53
+imagine.png    PNG         ea3a9848da7e6c1d
+note.txt       necunoscut  27f8884260c60ec9
+raport.pdf     PDF         e626f5db5f2e5356
+
+
+A4: verificare finala
+...                                                                      [100%]
+3 passed in 0.03s
+
+
+B3: verificare finala
+...                                                                      [100%]
+3 passed in 0.02s
